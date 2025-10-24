@@ -1,0 +1,29 @@
+{
+  "name": "escape-from-hasan",
+  "version": "1.0.0",
+  "description": "A third-person 3D game built with Three.js featuring low-poly graphics optimized for low-power devices",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -c-1",
+    "start": "npx http-server -p 8080",
+    "preview": "npx http-server -p 8080"
+  },
+  "keywords": [
+    "threejs",
+    "game",
+    "3d",
+    "webgl",
+    "third-person",
+    "low-poly"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+

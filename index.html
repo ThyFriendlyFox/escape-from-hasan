@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape From Hasan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        
+        #ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            color: white;
+            font-size: 14px;
+        }
+        
+        #stats-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            min-width: 200px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        #controls-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .control-item {
+            margin: 3px 0;
+        }
+        
+        #loading-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        #loading-screen h1 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+        
+        #loading-bar {
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        #loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transition: width 0.3s;
+        }
+        
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="canvas"></canvas>
+        
+        <div id="ui-overlay">
+            <div id="stats-panel">
+                <h3 style="margin-bottom: 10px; text-align: center;">Player Stats</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Health:</span>
+                    <span id="stat-health">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Stamina:</span>
+                    <span id="stat-stamina">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Speed:</span>
+                    <span id="stat-speed">0.0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Position:</span>
+                    <span id="stat-position">0, 0, 0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">FPS:</span>
+                    <span id="stat-fps">60</span>
+                </div>
+            </div>
+            
+            <div id="controls-info">
+                <h4 style="margin-bottom: 8px;">Controls</h4>
+                <div class="control-item"><strong>WASD:</strong> Move</div>
+                <div class="control-item"><strong>Shift:</strong> Sprint</div>
+                <div class="control-item"><strong>Space:</strong> Jump</div>
+                <div class="control-item"><strong>Mouse:</strong> Look Around</div>
+                <div class="control-item"><strong>Click:</strong> Lock Pointer</div>
+            </div>
+        </div>
+        
+        <div id="loading-screen">
+            <h1>Escape From Hasan</h1>
+            <div id="loading-bar">
+                <div id="loading-progress"></div>
+            </div>
+            <p style="color: #aaa; margin-top: 10px;">Loading...</p>
+        </div>
+    </div>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="./engine/main.js"></script>
+</body>
+</html>
+

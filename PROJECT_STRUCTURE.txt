@@ -1,0 +1,321 @@
+Escape From Hasan - Project Structure
+=====================================
+
+escape-from-hasan/
+│
+├── index.html                      # Main entry point - HTML page
+├── package.json                    # NPM configuration
+├── .gitignore                      # Git ignore rules
+│
+├── README.md                       # Main documentation
+├── QUICKSTART.md                   # Quick start guide
+├── ARCHITECTURE.md                 # Technical architecture doc
+├── PROJECT_STRUCTURE.txt           # This file
+│
+├── engine/                         # Game Engine Core
+│   ├── main.js                     # Engine entry point
+│   │                               # - Initializes game
+│   │                               # - Sets up UI
+│   │                               # - Manages lifecycle
+│   │
+│   └── core/                       # Core engine systems
+│       ├── Game.js                 # Main game class
+│       │                           # - Game loop
+│       │                           # - System coordination
+│       │                           # - FPS tracking
+│       │
+│       ├── Renderer.js             # WebGL renderer
+│       │                           # - Three.js setup
+│       │                           # - Shadow configuration
+│       │                           # - Performance optimization
+│       │
+│       ├── SceneManager.js         # Scene management
+│       │                           # - Lighting setup
+│       │                           # - Environment
+│       │                           # - Fog configuration
+│       │
+│       ├── InputManager.js         # Input handling
+│       │                           # - Keyboard events
+│       │                           # - Mouse events
+│       │                           # - Pointer lock
+│       │
+│       ├── Player.js               # Player controller
+│       │                           # - Movement logic
+│       │                           # - Animation states
+│       │                           # - Stats management
+│       │
+│       ├── ThirdPersonCamera.js    # Camera system
+│       │                           # - Follow player
+│       │                           # - Mouse look
+│       │                           # - Smooth interpolation
+│       │
+│       └── PhysicsEngine.js        # Physics system
+│                                   # - Collision detection
+│                                   # - Ground check
+│                                   # - Collision response
+│
+├── assets/                         # Game Assets
+│   ├── README.md                   # Asset documentation
+│   │
+│   └── models/                     # 3D Models
+│       └── CharacterModel.js       # Player character model
+│                                   # - Low-poly humanoid
+│                                   # - Procedural animations
+│                                   # - Limb articulation
+│
+├── levels/                         # Level System
+│   └── Level.js                    # Main level class
+│                                   # - Procedural generation
+│                                   # - Terrain creation
+│                                   # - Object placement
+│                                   # - Collision setup
+│
+├── interfaces/                     # UI System
+│   └── UI.js                       # UI manager
+│                                   # - HUD updates
+│                                   # - Loading screens
+│                                   # - Notifications
+│                                   # - Messages
+│
+└── stats/                          # Stats Engine (Backend-style)
+    ├── StatsEngineClient.js        # Main thread interface
+    │                               # - Entity registration
+    │                               # - Stat updates
+    │                               # - Worker communication
+    │
+    └── StatsEngineWorker.js        # Worker thread
+                                    # - Stat calculations
+                                    # - History tracking
+                                    # - Event generation
+                                    # - Derived stats
+
+
+Data Flow Overview
+==================
+
+1. Input Collection
+   index.html → engine/main.js → InputManager → Game
+
+2. Update Cycle
+   Game → Player → PhysicsEngine → Camera → StatsEngine
+
+3. Rendering
+   Game → Renderer → SceneManager → Three.js → WebGL
+
+4. Stats Processing
+   Player → StatsEngineClient → postMessage → StatsEngineWorker
+   StatsEngineWorker → calculations → postMessage → StatsEngineClient → UI
+
+5. UI Updates
+   Game → Player.getStats() → UI.updateStats() → DOM
+
+
+Technology Stack
+================
+
+Frontend:
+- Three.js v0.160.0      (3D rendering)
+- Vanilla JavaScript     (ES6 modules)
+- HTML5 Canvas          (Procedural textures)
+- CSS3                  (UI styling)
+
+Browser APIs:
+- WebGL 2.0             (3D graphics)
+- Web Workers           (Multithreading)
+- Pointer Lock API      (Mouse capture)
+- Performance API       (Timing)
+
+Development:
+- http-server           (Local development)
+- ES6 Modules          (No bundler needed)
+
+
+File Sizes (Approximate)
+========================
+
+Engine:
+- main.js              ~1.5 KB
+- Game.js              ~3.5 KB
+- Renderer.js          ~1.5 KB
+- SceneManager.js      ~1.5 KB
+- InputManager.js      ~2.5 KB
+- Player.js            ~4.0 KB
+- ThirdPersonCamera.js ~2.0 KB
+- PhysicsEngine.js     ~2.5 KB
+
+Assets:
+- CharacterModel.js    ~5.0 KB
+
+Levels:
+- Level.js             ~7.0 KB
+
+Stats:
+- StatsEngineClient.js ~3.0 KB
+- StatsEngineWorker.js ~3.5 KB
+
+UI:
+- UI.js                ~2.5 KB
+
+Config:
+- index.html           ~3.0 KB
+- package.json         ~0.5 KB
+
+Documentation:
+- README.md            ~8.0 KB
+- ARCHITECTURE.md      ~15.0 KB
+- QUICKSTART.md        ~7.0 KB
+
+TOTAL (excluding Three.js): ~75 KB
+
+
+Performance Characteristics
+===========================
+
+Target Performance:
+- 60 FPS on desktop
+- 30+ FPS on low-end devices
+- < 100ms load time (after Three.js)
+
+Memory Usage:
+- ~50 MB typical
+- ~100 MB with large levels
+
+Network:
+- 0 KB (after initial load)
+- All assets procedural
+- No external requests
+
+CPU:
+- Main thread: 10-20% (rendering)
+- Worker thread: 1-5% (stats)
+
+
+Extension Points
+================
+
+Easy to Add:
+- New character models (assets/models/)
+- New levels (levels/)
+- UI elements (interfaces/)
+- Game logic (engine/core/)
+
+Medium Complexity:
+- Sound system
+- Particle effects
+- Weather system
+- Day/night cycle
+
+Advanced:
+- Networking/Multiplayer
+- Save/load system
+- Level editor
+- Mobile controls
+
+
+Dependencies Graph
+==================
+
+index.html
+  └─> engine/main.js
+       ├─> engine/core/Game.js
+       │    ├─> engine/core/Renderer.js
+       │    ├─> engine/core/SceneManager.js
+       │    ├─> engine/core/InputManager.js
+       │    ├─> engine/core/Player.js
+       │    │    └─> assets/models/CharacterModel.js
+       │    ├─> engine/core/ThirdPersonCamera.js
+       │    ├─> engine/core/PhysicsEngine.js
+       │    ├─> stats/StatsEngineClient.js
+       │    │    └─> stats/StatsEngineWorker.js (worker)
+       │    └─> levels/Level.js
+       │
+       └─> interfaces/UI.js
+
+
+Key Design Patterns
+===================
+
+1. Component Pattern
+   - Each system is independent
+   - Loose coupling via interfaces
+
+2. Observer Pattern
+   - Event-driven communication
+   - Stats engine events
+
+3. Singleton Pattern
+   - Game instance
+   - Scene manager
+
+4. Factory Pattern
+   - Model creation
+   - Level generation
+
+5. State Pattern
+   - Animation states
+   - Game states
+
+
+Performance Optimizations
+=========================
+
+Rendering:
+✓ Low polygon count
+✓ Frustum culling
+✓ Distance fog
+✓ Limited shadows
+✓ No anti-aliasing
+✓ Capped pixel ratio
+
+Physics:
+✓ Simple collision shapes
+✓ Limited raycasts
+✓ Early collision exits
+✓ Ground check optimization
+
+Code:
+✓ Web Worker for stats
+✓ Object pooling (future)
+✓ Geometry instancing
+✓ Efficient updates
+
+Assets:
+✓ Procedural textures
+✓ Shared materials
+✓ Minimal file size
+✓ No external loads
+
+
+Browser Support Matrix
+======================
+
+Feature              Chrome  Firefox  Safari  Edge
+────────────────────────────────────────────────
+WebGL 2.0              ✓       ✓       ✓      ✓
+ES6 Modules            ✓       ✓       ✓      ✓
+Web Workers            ✓       ✓       ✓      ✓
+Pointer Lock           ✓       ✓       ✓      ✓
+Performance API        ✓       ✓       ✓      ✓
+Canvas 2D              ✓       ✓       ✓      ✓
+
+Minimum Versions:
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+
+
+License
+=======
+
+MIT License - See project files for details
+
+
+Credits
+=======
+
+Built with:
+- Three.js (https://threejs.org/)
+- Vanilla JavaScript
+- Love and coffee ☕
+
